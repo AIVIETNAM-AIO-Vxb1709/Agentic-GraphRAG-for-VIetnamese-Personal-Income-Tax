@@ -91,10 +91,10 @@ flowchart TD
 │   ├── evaluation/                # Evaluation metrics and runner
 │   └── ui/                        # Streamlit UI components
 ├── data/
-│   ├── catalog/                   # Legal document catalog
-│   ├── processed/                 # Structured chunks and relations
-│   └── ground_truth/              # Evaluation test cases and results
-└── tests/                         # Parser, chunker, embedder tests
+    ├── catalog/                   # Legal document catalog
+    ├── processed/                 # Structured chunks and relations
+    └── ground_truth/              # Evaluation test cases and results
+
 ```
 
 ## Data Pipeline
