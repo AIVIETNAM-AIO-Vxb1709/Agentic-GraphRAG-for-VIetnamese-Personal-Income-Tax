@@ -221,14 +221,6 @@ Current benchmark results can be summarized here:
 | Citation Recall | 0.5386 |
 | Task Success | 1.0000 |
 
-
-
-## Notes
-
-- `.env`, virtual environments, caches, raw documents, and large generated files should not be committed.
-- Raw legal documents and embeddings may be excluded from GitHub to keep the repository lightweight.
-- The repository is intended to demonstrate the system design, code structure, retrieval pipeline, agent workflow, and evaluation process.
-
 ## Project Role
 
 Personal project. Designed and implemented the full system, including data ingestion, legal parsing, graph modeling, hybrid retrieval, agent workflow, UI, testing, and evaluation.
