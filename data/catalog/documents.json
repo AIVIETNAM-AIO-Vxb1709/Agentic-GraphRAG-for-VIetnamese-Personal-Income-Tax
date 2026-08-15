@@ -1,0 +1,330 @@
+[
+    {
+        "doc_id": "L_38_2019_QH14",
+        "official_number": "38/2019/QH14",
+        "title": "Luật Quản lý thuế số 38/2019/QH14",
+        "doc_type": "Luật",
+        "effective_date": "2020-07-01",
+        "expiration_date": "2026-07-01",
+        "guided_by": [
+            "TT_40_2021_TT-BTC",
+            "TT_80_2021_TT-BTC"
+        ],
+        "implemented_by": [
+            "ND_117_2025_ND-CP",
+            "ND_125_2020_ND-CP",
+            "ND_126_2020_ND-CP",
+            "ND_141_2026_ND-CP"
+        ],
+        "amended_by": [],
+        "replaced_by": "L_108_2025_QH15",
+        "file_paths": {
+            "text": "data/processed/text/Luật/Luật Quản lý thuế 2019 (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "L_108_2025_QH15",
+        "official_number": "108/2025/QH15",
+        "title": "Luật Quản lý thuế số 108/2025/QH15",
+        "doc_type": "Luật",
+        "effective_date": "2026-07-01",
+        "expiration_date": null,
+        "guided_by": [
+            "TT_18_2026_TT-BTC",
+            "TT_89_2026_TT-BTC"
+        ],
+        "implemented_by": [
+            "ND_141_2026_ND-CP",
+            "ND_252_2026_ND-CP",
+            "ND_68_2026_ND-CP"
+        ],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Luật/Luật Quản lý thuế 2025.txt"
+        }
+    },
+    {
+        "doc_id": "L_04_2007_QH12",
+        "official_number": "04/2007/QH12",
+        "title": "Luật Thuế thu nhập cá nhân số 04/2007/QH12",
+        "doc_type": "Luật",
+        "effective_date": "2009-01-01",
+        "expiration_date": "2026-07-01",
+        "guided_by": [
+            "TT_111_2013_TT-BTC",
+            "TT_40_2021_TT-BTC"
+        ],
+        "implemented_by": [
+            "ND_117_2025_ND-CP",
+            "ND_65_2013_ND-CP"
+        ],
+        "amended_by": [
+            "NQ_110_2025_UBTVQH15"
+        ],
+        "replaced_by": "L_109_2025_QH15",
+        "file_paths": {
+            "text": "data/processed/text/Luật/Luật Thuế TNCN 2007 (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "L_109_2025_QH15",
+        "official_number": "109/2025/QH15",
+        "title": "Luật Thuế thu nhập cá nhân số 109/2025/QH15",
+        "doc_type": "Luật",
+        "effective_date": "2026-07-01",
+        "expiration_date": null,
+        "guided_by": [
+            "TT_18_2026_TT-BTC",
+            "TT_87_2026_TT-BTC"
+        ],
+        "implemented_by": [
+            "ND_141_2026_ND-CP",
+            "ND_253_2026_ND-CP",
+            "ND_68_2026_ND-CP"
+        ],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Luật/Luật Thuế TNCN 2025 (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "ND_117_2025_ND-CP",
+        "official_number": "117/2025/NĐ-CP",
+        "title": "Nghị định số 117/2025/NĐ-CP quản lý thuế kinh doanh trên nền tảng thương mại điện tử",
+        "doc_type": "Nghị định",
+        "effective_date": "2025-07-01",
+        "expiration_date": "2026-07-01",
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": "ND_252_2026_ND-CP",
+        "file_paths": {
+            "text": "data/processed/text/Nghị định/Nghị định 117_2025_NĐ-CP.txt"
+        }
+    },
+    {
+        "doc_id": "ND_125_2020_ND-CP",
+        "official_number": "125/2020/NĐ-CP",
+        "title": "Nghị định số 125/2020/NĐ-CP xử phạt vi phạm hành chính về thuế, hóa đơn",
+        "doc_type": "Nghị định",
+        "effective_date": "2020-12-05",
+        "expiration_date": null,
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Nghị định/Nghị định 125_2020_NĐ-CP (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "ND_126_2020_ND-CP",
+        "official_number": "126/2020/NĐ-CP",
+        "title": "Nghị định số 126/2020/NĐ-CP quy định chi tiết Luật Quản lý thuế",
+        "doc_type": "Nghị định",
+        "effective_date": "2020-12-05",
+        "expiration_date": "2026-07-01",
+        "guided_by": [
+            "TT_40_2021_TT-BTC",
+            "TT_80_2021_TT-BTC"
+        ],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": "ND_252_2026_ND-CP",
+        "file_paths": {
+            "text": "data/processed/text/Nghị định/Nghị định 126_2020_NĐ-CP (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "ND_141_2026_ND-CP",
+        "official_number": "141/2026/NĐ-CP",
+        "title": "Nghị định số 141/2026/NĐ-CP sửa đổi bổ sung chính sách thuế cho hộ kinh doanh và cá nhân kinh doanh",
+        "doc_type": "Nghị định",
+        "effective_date": "2026-01-01",
+        "expiration_date": null,
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Nghị định/Nghị định 141_2026_NĐ-CP.txt"
+        }
+    },
+    {
+        "doc_id": "ND_252_2026_ND-CP",
+        "official_number": "252/2026/NĐ-CP",
+        "title": "Nghị định số 252/2026/NĐ-CP quy định chi tiết Luật Quản lý thuế",
+        "doc_type": "Nghị định",
+        "effective_date": "2026-07-01",
+        "expiration_date": null,
+        "guided_by": [
+            "TT_89_2026_TT-BTC"
+        ],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Nghị định/Nghị định 252_2026_NĐ-CP.txt"
+        }
+    },
+    {
+        "doc_id": "ND_253_2026_ND-CP",
+        "official_number": "253/2026/NĐ-CP",
+        "title": "Nghị định số 253/2026/NĐ-CP quy định chi tiết và hướng dẫn thi hành Luật Thuế thu nhập cá nhân",
+        "doc_type": "Nghị định",
+        "effective_date": "2026-07-01",
+        "expiration_date": null,
+        "guided_by": [
+            "TT_87_2026_TT-BTC"
+        ],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Nghị định/Nghị định 253_2026_NĐ-CP.txt"
+        }
+    },
+    {
+        "doc_id": "ND_65_2013_ND-CP",
+        "official_number": "65/2013/NĐ-CP",
+        "title": "Nghị định số 65/2013/NĐ-CP quy định chi tiết và hướng dẫn thi hành Luật Thuế thu nhập cá nhân",
+        "doc_type": "Nghị định",
+        "effective_date": "2013-07-01",
+        "expiration_date": "2026-07-01",
+        "guided_by": [
+            "TT_111_2013_TT-BTC"
+        ],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": "ND_253_2026_ND-CP",
+        "file_paths": {
+            "text": "data/processed/text/Nghị định/Nghị định 65_2013_NĐ-CP (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "ND_68_2026_ND-CP",
+        "official_number": "68/2026/NĐ-CP",
+        "title": "Nghị định số 68/2026/NĐ-CP về chính sách và quản lý thuế cho hộ kinh doanh, cá nhân kinh doanh",
+        "doc_type": "Nghị định",
+        "effective_date": "2026-03-05",
+        "expiration_date": null,
+        "guided_by": [
+            "TT_18_2026_TT-BTC"
+        ],
+        "implemented_by": [],
+        "amended_by": [
+            "ND_141_2026_ND-CP"
+        ],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Nghị định/Nghị định 68_2026_NĐ-CP.txt"
+        }
+    },
+    {
+        "doc_id": "TT_111_2013_TT-BTC",
+        "official_number": "111/2013/TT-BTC",
+        "title": "Thông tư số 111/2013/TT-BTC hướng dẫn thực hiện Luật Thuế thu nhập cá nhân",
+        "doc_type": "Thông tư",
+        "effective_date": "2013-07-01",
+        "expiration_date": "2026-07-01",
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": "TT_87_2026_TT-BTC",
+        "file_paths": {
+            "text": "data/processed/text/Thông tư/Thông tư 111_2013_TT-BTC (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "TT_18_2026_TT-BTC",
+        "official_number": "18/2026/TT-BTC",
+        "title": "Thông tư số 18/2026/TT-BTC  quy định hồ sơ, thủ tục quản lý thuế cho hộ kinh doanh",
+        "doc_type": "Thông tư",
+        "effective_date": "2026-03-05",
+        "expiration_date": null,
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Thông tư/Thông tư 18_2026_TT-BTC (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "TT_40_2021_TT-BTC",
+        "official_number": "40/2021/TT-BTC",
+        "title": "Thông tư số 40/2021/TT-BTC hướng dẫn thuế TNCN với hộ kinh doanh",
+        "doc_type": "Thông tư",
+        "effective_date": "2021-08-01",
+        "expiration_date": "2026-03-05",
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": "TT_18_2026_TT-BTC",
+        "file_paths": {
+            "text": "data/processed/text/Thông tư/Thông tư 40_2021_TT-BTC (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "TT_80_2021_TT-BTC",
+        "official_number": "80/2021/TT-BTC",
+        "title": "Thông tư số 80/2021/TT-BTC hướng dẫn Luật Quản lý thuế và Nghị định 126/2020/NĐ-CP",
+        "doc_type": "Thông tư",
+        "effective_date": "2022-01-01",
+        "expiration_date": "2026-07-01",
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": "TT_89_2026_TT-BTC",
+        "file_paths": {
+            "text": "data/processed/text/Thông tư/Thông tư 80_2021_TT-BTC (VBHN).txt"
+        }
+    },
+    {
+        "doc_id": "TT_87_2026_TT-BTC",
+        "official_number": "87/2026/TT-BTC",
+        "title": "Thông tư số 87/2026/TT-BTC quy định chi tiết Luật Thuế thu nhập cá nhân và Nghị định 253/2026/NĐ-CP",
+        "doc_type": "Thông tư",
+        "effective_date": "2026-07-01",
+        "expiration_date": null,
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Thông tư/Thông tư 87_2026_TT-BTC.txt"
+        }
+    },
+    {
+        "doc_id": "TT_89_2026_TT-BTC",
+        "official_number": "89/2026/TT-BTC",
+        "title": "Thông tư số 89/2026/TT-BTC quy định chi tiết Luật Quản lý thuế và Nghị định 252/2026/NĐ-CP",
+        "doc_type": "Thông tư",
+        "effective_date": "2026-07-01",
+        "expiration_date": null,
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Thông tư/Thông tư 89_2026_TT-BTC.txt"
+        }
+    },
+    {
+        "doc_id": "NQ_110_2025_UBTVQH15",
+        "official_number": "110/2025/UBTVQH15",
+        "title": "Nghị quyết số 110/2025/UBTVQH15 về điều chỉnh mức giảm trừ gia cảnh thuế thu nhập cá nhân",
+        "doc_type": "Nghị quyết",
+        "effective_date": "2026-01-01",
+        "expiration_date": null,
+        "guided_by": [],
+        "implemented_by": [],
+        "amended_by": [],
+        "replaced_by": null,
+        "file_paths": {
+            "text": "data/processed/text/Nghị quyết/Nghị quyết 110_2025_UBTVQH15.txt"
+        }
+    }
+]

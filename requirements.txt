@@ -1,0 +1,36 @@
+# Core Data Processing & Document Ingestion
+python-docx>=1.0.0
+numpy>=2.0.0
+torch>=2.0.0
+transformers>=4.40.0
+sentence-transformers>=3.0.0
+
+# Graph Database (Neo4j)
+neo4j>=5.0.0
+pytz>=2024.1
+
+# LLM API & LangGraph Agentic RAG
+groq>=0.9.0
+langgraph>=0.2.0
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+pydantic>=2.0.0
+
+# Web API & Interface
+fastapi>=0.110.0
+uvicorn>=0.29.0
+python-multipart>=0.0.9
+streamlit>=1.35.0
+
+# Evaluation Framework
+ragas>=0.4.0
+langchain-groq>=1.1.0
+datasets>=3.0.0
+scikit-learn>=1.5.0
+
+# Utilities & Helper Packages
+tqdm>=4.65.0
+python-dotenv>=1.0.0
+httpx>=0.27.0
+
