@@ -228,11 +228,6 @@ class AgenticPITEvaluator:
                 with open(out_path, "w", encoding="utf-8") as f:
                     json.dump(temp_report, f, ensure_ascii=False, indent=2)
 
-                # Dãn tần suất gọi API 30 giây giữa các câu để reset quota TPM của Groq
-                if idx < total_cases:
-                    print(f"  ⏳ Tạm nghỉ 30 giây trước khi sang câu tiếp theo để làm mới TPM...")
-                    time.sleep(30)
-
             print("\n" + "=" * 80)
             print(f"✓ HOÀN THÀNH 100% GIAI ĐOẠN 1 TRÊN {total_cases} CÂU HỎI!")
             print(f"💾 Toàn bộ câu trả lời, latency và tokens đã được lưu vĩnh viễn vào: {out_path}")
@@ -272,6 +267,14 @@ class AgenticPITEvaluator:
                 query = tc.get("query", "")
                 gt_answer = tc.get("answer", "")
                 case_eval = case_results[idx - 1]
+                # Nếu câu hỏi đã có điểm Answer Relevance > 0 thì giữ nguyên và chuyển sang câu tiếp theo
+                if case_eval.get("answer_relevance", 0.0) > 0.0 and case_eval.get("semantic_correctness", 0.0) > 0.0:
+                    print(
+                        f"\n[GĐ2 {idx}/{total_cases}] ⏩ {query_id} đã có điểm: "
+                        f"Answer Relevance={case_eval['answer_relevance']} | Semantic={case_eval['semantic_correctness']}"
+                    )
+                    continue
+
                 final_answer = case_eval.get("generated_answer", "")
                 raw_contexts = case_eval.get("raw_contexts") or raw_contexts_map.get(query_id, [])
 
@@ -304,16 +307,11 @@ class AgenticPITEvaluator:
                     json.dump(temp_report, f, ensure_ascii=False, indent=2)
 
                 if idx < len(case_results):
-                    time.sleep(15)
+                    time.sleep(2)
 
         # ==============================================================================
-        # 3. Tính toán điểm trung bình toàn hệ thống (Mean Metrics) & Dọn dẹp trường trung gian
+        # 3. Tính toán điểm trung bình toàn hệ thống (Mean Metrics)
         # ==============================================================================
-        # Dọn dẹp trường raw_contexts trung gian trước khi lưu bản final
-        for cr in case_results:
-            if "raw_contexts" in cr:
-                del cr["raw_contexts"]
-
         avg_metrics: Dict[str, float] = {}
         metric_keys = [
             "task_success",

@@ -117,6 +117,8 @@ class GroqLLMClient:
                 if response.usage:
                     GroqLLMClient._global_prompt_tokens += getattr(response.usage, "prompt_tokens", 0)
                     GroqLLMClient._global_completion_tokens += getattr(response.usage, "completion_tokens", 0)
+                # Luân chuyển sang key tiếp theo ngay sau mỗi request thành công
+                self.rotate_key()
                 return response.choices[0].message.content or ""
             except Exception as e:
                 logger.warning(f"Lỗi khi gọi Groq API (thử lần {attempt + 1}): {e}")
@@ -153,6 +155,8 @@ class GroqLLMClient:
                 for chunk in response:
                     if chunk.choices and chunk.choices[0].delta and chunk.choices[0].delta.content:
                         yield chunk.choices[0].delta.content
+                # Luân chuyển sang key tiếp theo sau khi stream xong
+                self.rotate_key()
                 return
             except Exception as e:
                 logger.warning(f"Lỗi khi gọi Groq API streaming (thử lần {attempt + 1}): {e}")
@@ -195,6 +199,8 @@ class GroqLLMClient:
                     GroqLLMClient._global_prompt_tokens += getattr(response.usage, "prompt_tokens", 0)
                     GroqLLMClient._global_completion_tokens += getattr(response.usage, "completion_tokens", 0)
                 raw_resp = response.choices[0].message.content or "{}"
+                # Luân chuyển sang key tiếp theo ngay sau mỗi request JSON thành công
+                self.rotate_key()
                 return json.loads(raw_resp.strip())
             except Exception as e:
                 logger.warning(f"Lỗi khi gọi Groq JSON API (thử lần {attempt + 1}): {e}")

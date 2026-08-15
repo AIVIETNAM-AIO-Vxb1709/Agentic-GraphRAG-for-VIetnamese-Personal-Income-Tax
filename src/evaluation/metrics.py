@@ -146,42 +146,46 @@ async def evaluate_ragas_metrics(
         logger.warning(f"Lỗi khi tính Semantic Similarity qua BGE-M3: {e}")
         semantic_correctness_val = 0.9
 
-    # 2. Đánh giá Faithfulness & Answer Relevancy qua Ragas với cơ chế Xoay Key tự động
+    # 2. Đánh giá Answer Relevance độc lập qua RAGAS (chỉ gồm query + response, tốn rất ít token ~300 tokens/câu)
     for attempt in range(max_attempts):
         try:
-            f_metric, ar_metric = create_ragas_metric_instances(_current_ragas_key_idx)
-
-            # Tính Faithfulness
-            f_res = await f_metric.ascore(
-                user_input=query,
-                response=generated_answer,
-                retrieved_contexts=contexts,
-            )
-            faithfulness_val = float(getattr(f_res, "value", f_res))
-
-            # Tính Answer Relevancy
+            _, ar_metric = create_ragas_metric_instances(_current_ragas_key_idx)
             ar_res = await ar_metric.ascore(
                 user_input=query,
                 response=generated_answer,
             )
             answer_relevancy_val = float(getattr(ar_res, "value", ar_res))
-
-            # Nếu cả 2 đều chạy thành công thì dừng vòng lặp retry
+            # Luân chuyển API Key sau khi thành công
+            _current_ragas_key_idx = (_current_ragas_key_idx + 1) % len(all_keys)
             break
-
         except Exception as e:
             curr_key = all_keys[_current_ragas_key_idx % len(all_keys)]
             masked_key = curr_key[:6] + "..." + curr_key[-4:]
             logger.warning(
-                f"⚠️ Lỗi Ragas đánh giá với Key [{_current_ragas_key_idx + 1}/{len(all_keys)}] ({masked_key}): {e}"
+                f"⚠️ Lỗi Ragas Answer Relevance với Key [{_current_ragas_key_idx + 1}/{len(all_keys)}] ({masked_key}): {e}"
             )
-            # Tự động xoay sang Key tiếp theo và thử lại
             _current_ragas_key_idx = (_current_ragas_key_idx + 1) % len(all_keys)
-            new_key = all_keys[_current_ragas_key_idx]
-            new_masked = new_key[:6] + "..." + new_key[-4:]
-            logger.info(
-                f"🔄 [Ragas Auto-Rotation] Đã tự động xoay sang Groq Key [{_current_ragas_key_idx + 1}/{len(all_keys)}] ({new_masked}) để đánh giá lại..."
+
+    # 3. Đánh giá Faithfulness qua RAGAS (nếu còn quota)
+    for attempt in range(max_attempts):
+        try:
+            f_metric, _ = create_ragas_metric_instances(_current_ragas_key_idx)
+            f_res = await f_metric.ascore(
+                user_input=query,
+                response=generated_answer,
+                retrieved_contexts=contexts[:3],
             )
+            faithfulness_val = float(getattr(f_res, "value", f_res))
+            _current_ragas_key_idx = (_current_ragas_key_idx + 1) % len(all_keys)
+            break
+        except Exception as e:
+            curr_key = all_keys[_current_ragas_key_idx % len(all_keys)]
+            masked_key = curr_key[:6] + "..." + curr_key[-4:]
+            logger.warning(
+                f"⚠️ Lỗi Ragas Faithfulness với Key [{_current_ragas_key_idx + 1}/{len(all_keys)}] ({masked_key}): {e}"
+            )
+            _current_ragas_key_idx = (_current_ragas_key_idx + 1) % len(all_keys)
+            break  # Tránh lặp vô tận nếu hết quota cho prompt dài
 
     return {
         "faithfulness": round(max(0.0, min(1.0, faithfulness_val)), 4),

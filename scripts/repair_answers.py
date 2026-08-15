@@ -74,7 +74,9 @@ def repair_answers():
         # Trường hợp 1: Đã có sẵn raw_contexts trong file JSON (chỉ cần gọi synthesize_answer)
         if raw_contexts and len(raw_contexts) > 0:
             print(f"  ✓ Tìm thấy {len(raw_contexts)} contexts và {len(sub_queries)} sub-queries. Gọi LLM sinh đáp án trực tiếp...")
-            context_text = "\n\n---\n\n".join(raw_contexts)
+            # Lấy tối đa 10 contexts phù hợp nhất để không vượt giới hạn 12.000 tokens TPM của Groq
+            selected_contexts = raw_contexts[:10]
+            context_text = "\n\n---\n\n".join(selected_contexts)
             sub_queries_text = (
                 "\n".join([f"{idx}. {sq}" for idx, sq in enumerate(sub_queries, 1)])
                 if sub_queries
