@@ -125,30 +125,24 @@ def understand_query_node(state: AgentState) -> Dict[str, Any]:
             "missing_information": [],
         }
 
-    # 4. Trích xuất trực tiếp dữ liệu từ LLM (mặc định coi tất cả là in_scope và is_clear cho đánh giá)
-    intent = llm_response.get("intent", "tra_cuu_quy_dinh")
-    raw_entities = llm_response.get("entities")
-    if isinstance(raw_entities, list):
-        entities = [str(e) for e in raw_entities if str(e).strip()]
-    elif isinstance(raw_entities, str) and raw_entities.strip():
-        entities = [raw_entities.strip()]
-    else:
-        entities = []
+    # 4. Trích xuất trực tiếp dữ liệu từ kết quả phân tích của LLM
+    entities = llm_response.get("entities", [])
+    if isinstance(entities, str):
+        entities = [entities] if entities.strip() else []
 
-    resolved_date = str(llm_response.get("resolved_date") or current_date)
-    topic = llm_response.get("topic", "thue_tncn")
-    is_in_scope = True
-    out_of_scope_reason = None
-    is_clear = True
-    missing_info = []
+    missing_info = llm_response.get("missing_information", [])
+    if isinstance(missing_info, str):
+        missing_info = [missing_info] if missing_info.strip() else []
 
     return {
-        "intent": intent,
+        "intent": llm_response.get("intent"),
         "entities": entities,
-        "resolved_date": resolved_date,
-        "topic": topic,
-        "is_in_scope": is_in_scope,
-        "out_of_scope_reason": out_of_scope_reason,
-        "is_clear": is_clear,
+        "resolved_date": llm_response.get("resolved_date") or current_date,
+        "topic": llm_response.get("topic"),
+        "is_in_scope": bool(llm_response.get("is_in_scope", True)),
+        "out_of_scope_reason": llm_response.get("out_of_scope_reason"),
+        "is_clear": bool(llm_response.get("is_clear", True)),
         "missing_information": missing_info,
     }
+
+
